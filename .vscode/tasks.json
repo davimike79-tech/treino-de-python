@@ -20,7 +20,7 @@
     {
       "label": "Start Python Backend",
       "type": "shell",
-      "command": "python",
+      "command": "C:\\Users\\Davi\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
       "args": ["backends\\api.py"],
       "isBackground": true,
       "presentation": { "reveal": "always", "panel": "shared" },

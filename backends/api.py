@@ -8,7 +8,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header('Content-Type','application/json; charset=utf-8')
             self.end_headers()
-            self.wfile.write(json.dumps({"source":"python","message":"hello from python"}).encode('utf-8'))
+            with open('../.data/shared.json','rb') as f:
+                self.wfile.write(f.read())
         else:
             self.send_response(404)
             self.end_headers()

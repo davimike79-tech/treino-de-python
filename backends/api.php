@@ -1,3 +1,4 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
-echo json_encode(["source" => "php", "message" => "hello from php"]);
+$dataFile = __DIR__ . '/../.data/shared.json';
+echo file_get_contents($dataFile);
