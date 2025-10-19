@@ -1,0 +1,49 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start PHP Server",
+      "type": "shell",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ".vscode\\start-php-server.ps1"],
+      "isBackground": true,
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": [
+        {
+          "owner": "php-server",
+          "pattern": {
+            "regexp": "^Chosen port: (\\d+)$",
+            "file": 1
+          },
+          "background": {
+            "activeOnStart": true,
+            "beginsPattern": ".*",
+            "endsPattern": "Starting PHP dev server on http://localhost:(\\d+)"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Open Browser",
+      "type": "shell",
+      "dependsOn": "Start PHP Server",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$port = Get-Content -Path .vscode\\php-server-port.txt -ErrorAction Stop; Start-Process \"http://localhost:$port\""
+      ],
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
