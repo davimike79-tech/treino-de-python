@@ -1,0 +1,7 @@
+.vscode/.cache/
+.vscode/.cache/*
+# Excluir instaladores e binários temporários
+*.msi
+*.exe
+.tools/
+node_modules/

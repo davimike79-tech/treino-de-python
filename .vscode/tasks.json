@@ -4,16 +4,16 @@
     {
       "label": "Start PHP Server",
       "type": "shell",
-      "command": "powershell",
-      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ".vscode\\start-php-server.ps1"],
+      "command": "C:\\xampp\\php\\php.exe",
+      "args": ["-S","127.0.0.1:8000","-t","."],
       "isBackground": true,
       "options": { "cwd": "${workspaceFolder}" },
       "presentation": { "reveal": "always", "panel": "shared" },
       "problemMatcher": [
         {
           "owner": "php-server",
-          "pattern": { "regexp": "^Chosen port: (\\d+)$", "file": 1 },
-          "background": { "activeOnStart": true, "beginsPattern": ".*", "endsPattern": "Starting PHP dev server on http://localhost:(\\d+)" }
+          "pattern": { "regexp": "PHP .* Development Server .* started", "file": 1 },
+          "background": { "activeOnStart": true, "beginsPattern": ".*", "endsPattern": "Development Server.*started" }
         }
       ]
     },
@@ -29,7 +29,7 @@
     {
       "label": "Start Node Backend",
       "type": "shell",
-      "command": "node",
+      "command": "C:\\Program Files\\nodejs\\node.exe",
       "args": ["backends\\api.js"],
       "isBackground": true,
       "presentation": { "reveal": "always", "panel": "shared" },
@@ -47,8 +47,8 @@
     {
       "label": "Open Frontend",
       "type": "shell",
-      "command": "powershell",
-      "args": ["-NoProfile","-Command","Start-Process \"file:///${workspaceFolder.replace('\\\\','/')}/frontend/index.html\""],
+  "command": "powershell",
+  "args": ["-NoProfile","-ExecutionPolicy","Bypass","-File","${workspaceFolder}\\.vscode\\open-frontend.ps1"],
       "presentation": { "reveal": "silent", "panel": "shared" },
       "problemMatcher": []
     }
