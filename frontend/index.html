@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Frontend API tester</title>
+</head>
+<body>
+  <h1>Frontend API tester</h1>
+  <label for="backend">Backend:</label>
+  <select id="backend">
+    <option value="http://127.0.0.1:5000">Python (5000)</option>
+    <option value="http://127.0.0.1:4000">Node (4000)</option>
+    <option value="http://127.0.0.1:8000">PHP (8000)</option>
+  </select>
+  <button id="call">Call /api</button>
+  <pre id="out"></pre>
+
+  <script>
+    document.getElementById('call').addEventListener('click', async () => {
+      const base = document.getElementById('backend').value
+      try {
+        const r = await fetch(base + '/api')
+        const j = await r.json()
+        document.getElementById('out').textContent = JSON.stringify(j, null, 2)
+      } catch (e) {
+        document.getElementById('out').textContent = 'Error: ' + e.message
+      }
+    })
+  </script>
+</body>
+</html>

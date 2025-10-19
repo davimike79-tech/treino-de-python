@@ -7,42 +7,49 @@
       "command": "powershell",
       "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ".vscode\\start-php-server.ps1"],
       "isBackground": true,
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "presentation": {
-        "reveal": "always",
-        "panel": "shared"
-      },
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "shared" },
       "problemMatcher": [
         {
           "owner": "php-server",
-          "pattern": {
-            "regexp": "^Chosen port: (\\d+)$",
-            "file": 1
-          },
-          "background": {
-            "activeOnStart": true,
-            "beginsPattern": ".*",
-            "endsPattern": "Starting PHP dev server on http://localhost:(\\d+)"
-          }
+          "pattern": { "regexp": "^Chosen port: (\\d+)$", "file": 1 },
+          "background": { "activeOnStart": true, "beginsPattern": ".*", "endsPattern": "Starting PHP dev server on http://localhost:(\\d+)" }
         }
       ]
     },
     {
-      "label": "Open Browser",
+      "label": "Start Python Backend",
       "type": "shell",
-      "dependsOn": "Start PHP Server",
+      "command": "python",
+      "args": ["backends\\api.py"],
+      "isBackground": true,
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Start Node Backend",
+      "type": "shell",
+      "command": "node",
+      "args": ["backends\\api.js"],
+      "isBackground": true,
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Start All Backends",
+      "dependsOn": ["Start PHP Server", "Start Python Backend", "Start Node Backend"],
+      "type": "shell",
+      "command": "echo",
+      "args": ["Started all backends"],
+      "presentation": { "reveal": "silent", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Open Frontend",
+      "type": "shell",
       "command": "powershell",
-      "args": [
-        "-NoProfile",
-        "-Command",
-        "$port = Get-Content -Path .vscode\\php-server-port.txt -ErrorAction Stop; Start-Process \"http://localhost:$port\""
-      ],
-      "presentation": {
-        "reveal": "silent",
-        "panel": "shared"
-      },
+      "args": ["-NoProfile","-Command","Start-Process \"file:///${workspaceFolder.replace('\\\\','/')}/frontend/index.html\""],
+      "presentation": { "reveal": "silent", "panel": "shared" },
       "problemMatcher": []
     }
   ]
