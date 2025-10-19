@@ -8,7 +8,10 @@ class Handler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header('Content-Type','application/json; charset=utf-8')
             self.end_headers()
-            with open('../.data/shared.json','rb') as f:
+            import os
+            data_path = os.path.join(os.path.dirname(__file__), '..', '.data', 'shared.json')
+            data_path = os.path.normpath(data_path)
+            with open(data_path,'rb') as f:
                 self.wfile.write(f.read())
         else:
             self.send_response(404)
