@@ -1,14 +1,14 @@
 <?php
 // index.php: redireciona para a primeira página existente encontrada
 $candidates = [
-    'index.php',
-    'index.html',
-    'index.htm',
-    'trabalho de desenvolvimento web.html',
-    'trabalho de desenvolvimento.html',
-    'treino.html',
-    'trabalho de desenvolvimento web.php',
-    'trabalho dde desenvolvimento web.php'
+  'index.php',
+  'trabalho de desenvolvimento web.php',
+  'trabalho dde desenvolvimento web.php',
+  'index.html',
+  'index.htm',
+  'trabalho de desenvolvimento web.html',
+  'trabalho de desenvolvimento.html',
+  'treino.html'
 ];
 foreach ($candidates as $file) {
     if (file_exists(__DIR__ . DIRECTORY_SEPARATOR . $file) && realpath(__DIR__ . DIRECTORY_SEPARATOR . $file) !== realpath(__FILE__)) {
